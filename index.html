@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Builder School | Building Young Minds</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- Root Variables --- */
+        :root {
+            --primary: #004aad;
+            --secondary: #ffcc00;
+            --bg-light: #f5f7fa;
+            --text-dark: #333;
+            --white: #ffffff;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            color: var(--text-dark); 
+            background: var(--white); 
+            overflow-x: hidden; 
+        }
+
+        /* --- Global UI --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 80px 0; }
+        .bg-light { background-color: var(--bg-light); }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .underline { width: 60px; height: 4px; background: var(--secondary); margin: 10px auto; }
+        
+        /* --- Navbar --- */
+        .main-header {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 20px 0; transition: var(--transition);
+            background: rgba(0, 74, 173, 0.9); /* Initially visible for safety */
+        }
+        .main-header.scrolled {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 10px 0;
+        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 700; font-size: 1.5rem; color: var(--white); font-family: 'Montserrat'; }
+        .main-header.scrolled .logo { color: var(--primary); }
+        .logo span { color: var(--secondary); }
+        
+        .nav-links { display: flex; align-items: center; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { color: var(--white); font-weight: 600; text-decoration: none; }
+        .main-header.scrolled .nav-links a { color: var(--text-dark); }
+        .btn-nav { background: var(--secondary); color: var(--primary) !important; padding: 8px 20px; border-radius: 50px; }
+
+        .hamburger { display: none; cursor: pointer; }
+        .bar { display: block; width: 25px; height: 3px; margin: 5px; background: var(--white); transition: 0.3s; }
+        .main-header.scrolled .bar { background: var(--primary); }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 74, 173, 0.7), rgba(0, 74, 173, 0.7)), 
+                        url('https://images.unsplash.com/photo-1523050335392-9ae86eb1744a?auto=format&fit=crop&w=1500') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero h1 { font-size: clamp(2rem, 5vw, 4rem); font-family: 'Montserrat'; margin-bottom: 20px; }
+        .btn-primary { background: var(--secondary); color: var(--primary); padding: 15px 35px; border-radius: 50px; font-weight: 700; display: inline-block; text-decoration: none; }
+
+        /* --- Features & Grid --- */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .feature-card { background: white; padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .feature-card i { font-size: 3rem; color: var(--primary); margin-bottom: 15px; }
+
+        /* --- Academics --- */
+        .academics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .academic-item { background: white; padding: 30px; border-radius: 10px; text-align: center; border-bottom: 4px solid var(--secondary); }
+        
+        /* --- Gallery --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .gallery-item img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; }
+
+        /* --- Admission Form --- */
+        .contact-flex { display: flex; gap: 50px; flex-wrap: wrap; }
+        .form-container { flex: 1; min-width: 300px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; }
+        .submit-btn { width: 100%; background: var(--primary); color: white; padding: 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; }
+
+        /* --- Testimonials --- */
+        .testimonial-slider { max-width: 800px; margin: 0 auto; text-align: center; position: relative; min-height: 200px; }
+        .testimonial-slide { display: none; padding: 20px; }
+        .testimonial-slide.active { display: block; animation: fadeIn 0.5s; }
+
+        /* --- Footer --- */
+        footer { background: var(--primary); color: white; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .social-icons a { color: white; font-size: 1.5rem; margin-right: 15px; }
+
+        /* --- Animations (Fixing the "Blank" Issue) --- */
+        .reveal { 
+            opacity: 1; /* Default to visible */
+            transform: translateY(0); 
+            transition: 0.6s all ease; 
+        }
+        
+        /* JS will add 'active' to handle the entry effect if desired */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- Mobile --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed; left: -100%; top: 70px; width: 100%; background: var(--primary);
+                flex-direction: column; padding: 40px; transition: 0.3s;
+            }
+            .nav-links.active { left: 0; }
+            .nav-links li { margin: 15px 0; }
+            .hamburger { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar container">
+            <div class="logo">BRAIN<span>BUILDER</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#admission">Admission</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#admission" class="btn-nav">Apply Now</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="reveal">
+                <h1>Building Young Minds for a <span style="color:var(--secondary)">Brighter Future</span></h1>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">Quality Education, Safe Environment, Global Standards.</p>
+                <a href="#admission" class="btn-primary">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding container">
+        <div class="section-header">
+            <h2>About Our School</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="contact-flex">
+            <div style="flex:1">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800" style="width:100%; border-radius:15px;" alt="About">
+            </div>
+            <div style="flex:1">
+                <h3>Excellence in Education</h3>
+                <p>At Brain Builder School, we are dedicated to fostering a love for learning. Our curriculum is designed to challenge students while supporting their individual growth. We believe every child is a genius in the making.</p>
+                <br>
+                <ul style="list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color:var(--primary)"></i> Focused on Digital Literacy</li>
+                    <li><i class="fas fa-check-circle" style="color:var(--primary)"></i> Character Building & Ethics</li>
+                    <li><i class="fas fa-check-circle" style="color:var(--primary)"></i> World-Class Sports Facilities</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Qualified Staff</h3>
+                    <p>Learn from the best educators in the country.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bus"></i>
+                    <h3>Safe Transport</h3>
+                    <p>Secured and comfortable bus services for students.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Modern Labs</h3>
+                    <p>Fully equipped computer and science laboratories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="academics" class="section-padding container">
+        <div class="section-header">
+            <h2>Our Academics</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="academics-grid">
+            <div class="academic-item"><h3>Nursery</h3></div>
+            <div class="academic-item"><h3>Primary</h3></div>
+            <div class="academic-item"><h3>Junior Secondary</h3></div>
+            <div class="academic-item"><h3>Senior Secondary</h3></div>
+        </div>
+    </section>
+
+    <section id="admission" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Admission Inquiry</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="contact-flex">
+                <div class="form-container">
+                    <form id="schoolForm">
+                        <div class="form-group"><input type="text" placeholder="Student Full Name" required></div>
+                        <div class="form-group"><input type="email" placeholder="Parent Email" required></div>
+                        <div class="form-group"><input type="tel" placeholder="Phone Number" required></div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="">Select Class</option>
+                                <option>Nursery</option>
+                                <option>Primary</option>
+                                <option>Secondary</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Application</button>
+                    </form>
+                </div>
+                <div style="flex:1">
+                    <h3>How to Apply</h3>
+                    <p>Fill out the form to begin the journey. Our admission officer will contact you within 24 hours to schedule an interview and tour.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-padding container">
+        <div class="section-header">
+            <h2>Our Gallery</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=500" alt="1"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=500" alt="2"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=500" alt="3"></div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <p>"The best academic environment my children have ever been in. Highly recommended!"</p>
+                    <h4>- Mrs. Adebayo</h4>
+                </div>
+                <div class="testimonial-slide">
+                    <p>"A school that truly cares about morals and digital skills."</p>
+                    <h4>- Mr. Thompson</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container footer-grid">
+            <div>
+                <h3>Brain Builder School</h3>
+                <p>Building minds for a brighter tomorrow.</p>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <p>123 Education Drive, Lagos, Nigeria</p>
+                <p>Email: info@brainbuilder.edu</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <center style="margin-top:30px; opacity: 0.7;">&copy; 2026 Brain Builder School</center>
+    </footer>
+
+    <script>
+        // Hamburger Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.main-header');
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Testimonial Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 4000);
+
+        // Form Submit
+        document.getElementById('schoolForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Application Sent Successfully!');
+            e.target.reset();
+        });
+    </script>
+</body>
+  </html>
+  
